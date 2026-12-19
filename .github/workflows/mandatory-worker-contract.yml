@@ -1,0 +1,29 @@
+name: Mandatory Worker Contract
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mandatory-worker-contract:
+    name: Mandatory worker bootstrap and privacy files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Enforce mandatory worker entrypoint
+        shell: bash
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          test -s WORKER_START_HERE.md
+          grep -Fq 'WORKER_ENTRYPOINT_MANDATORY' WORKER_START_HERE.md
+          test -s AGENTS.md
+          grep -Fq 'MANDATORY WORKER BOOTSTRAP — NEVER OPTIONAL' AGENTS.md
+          if [[ "${REPOSITORY_PRIVATE:-false}" == "true" ]]; then
+            test -s PRIVATE_DO_NOT_PUBLIC.md
+          fi
