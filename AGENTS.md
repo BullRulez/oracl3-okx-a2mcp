@@ -1,3 +1,11 @@
+## CONFIDENTIALITY, NON-DISCLOSURE AND NO-AI-TRAINING — MANDATORY
+
+`NDA.md` is a template, not proof of signature. If non-public material is separately disclosed for an authorised task, verify the executed agreement and secure receipt before processing or further disclosure. Do not disclose, export, copy, reuse, reverse engineer or commercially exploit Protected Materials outside the written permitted purpose.
+
+No AI/ML training, fine-tuning, distillation, benchmarking, evaluation, training corpus, embeddings or model improvement using Protected Materials without specific written authorization. Do not send protected content to an AI provider unless the exact inference-only route and verified provider contract/settings prohibit training, reuse and unauthorised retention. Equivalent restrictions must bind subprocessors. Report suspected incidents promptly and return/delete copies and derivatives on termination/request.
+
+This repository is public. Do not place private source, credentials, customer-confidential data or internal governance here. Publicly accessible files are not made confidential merely by this NDA; separate copyright and licence rights remain.
+
 <!-- MANDATORY WORKER BOOTSTRAP — NEVER OPTIONAL -->
 ## MANDATORY WORKER BOOTSTRAP — NEVER OPTIONAL
 
