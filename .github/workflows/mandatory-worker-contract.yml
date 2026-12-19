@@ -20,6 +20,9 @@ jobs:
           REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
         run: |
           set -euo pipefail
+          test -s NDA.md
+          grep -Fq 'No AI/ML training' WORKER_START_HERE.md
+          grep -Fq 'Absolute prohibition on unauthorised AI/model training' NDA.md
           test -s WORKER_START_HERE.md
           grep -Fq 'WORKER_ENTRYPOINT_MANDATORY' WORKER_START_HERE.md
           test -s AGENTS.md
